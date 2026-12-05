@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R J Dutta | Premium Electronics & Mobile Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        brand: '#4F46E5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media print {
+            body * { visibility: hidden; }
+            #invoicePrintableArea, #invoicePrintableArea * { visibility: visible; }
+            #invoicePrintableArea { position: absolute; left: 0; top: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- =====================================================================
+         1. AUTHENTICATION GATE (Visible when no active user session)
+         ===================================================================== -->
+    <div id="authGate" class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/20">
+            
+            <!-- Left Brand Showcase Panel -->
+            <div class="hidden lg:flex lg:col-span-5 bg-slate-900 text-white p-10 flex-col justify-between relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center font-extrabold text-xl shadow-lg shadow-indigo-500/30">
+                            RJ
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-extrabold tracking-tight">R J Dutta</h1>
+                            <p class="text-xs text-indigo-300 uppercase tracking-widest font-semibold">Electronics Store</p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl font-extrabold leading-tight mb-4">
+                        Next-Gen Tech, Delivered to Your Doorstep.
+                    </h2>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                        Discover flagship 5G smartphones, studio-grade ANC headphones, smartwatches, and fast-charging accessories—all backed by official brand warranty.
+                    </p>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+                            <span>100% Genuine Products & Official Warranty</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center"><i class="fa-solid fa-truck-fast"></i></span>
+                            <span>Free Express Delivery on Orders Above ₹999</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-tag"></i></span>
+                            <span>Use Promo Code <strong class="text-white">RJDUTTA10</strong> for 10% OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 pt-8 border-t border-slate-800 text-xs text-slate-400">
+                    © 2026 R J Dutta Electronics. Trusted by 50,000+ tech enthusiasts across India.
+                </div>
+            </div>
+
+            <!-- Right Auth Forms Panel -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+                <!-- Mobile Brand Header -->
+                <div class="flex lg:hidden items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg">RJ</div>
+                    <div>
+                        <h1 class="text-xl font-extrabold text-slate-900">R J Dutta</h1>
+                        <p class="text-[11px] font-semibold text-indigo-600 uppercase tracking-wider">Electronics Store</p>
+                    </div>
+                </div>
+
+                <!-- Auth Tabs -->
+                <div class="grid grid-cols-2 bg-slate-100 p-1.5 rounded-2xl mb-6">
+                    <button id="authTabSignIn" onclick="switchAuthTab('signin')" class="py-2.5 text-sm font-bold rounded-xl bg-white text-indigo-600 shadow-sm transition-all">
+                        Sign In
+                    </button>
+                    <button id="authTabSignUp" onclick="switchAuthTab('signup')" class="py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition-all">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- SIGN IN FORM -->
+                <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Welcome Back</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">Sign in with your registered email or 10-digit phone number.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Email or Phone Number *</label>
+                        <input type="text" id="signInIdentifier" required placeholder="e.g. rahul@rjdutta.in or 9876543210" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-700">Password *</label>
+                            <button type="button" onclick="openForgotModal()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Forgot Password?</button>
+                        </div>
+                        <input type="password" id="signInPassword" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                    </div>
+
+                    <p id="signInError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-100 p-3 rounded-xl"></p>
+
+                    <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-[0.98]">
+                        Sign In to Store
+                    </button>
+
+                    <div class="relative flex py-2 items-center">
+                        <div class="flex-grow border-t border-slate-200"></div>
+                        <span class="flex-shrink mx-3 text-xs text-slate-400 font-semibold">INSTANT ACCESS</span>
+                        <div class="flex-grow border-t border-slate-200"></div>
+                    </div>
+
+                    <button type="button" onclick="handleDemoLogin()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                        <span>One-Click Demo Login (Includes Sample Order)</span>
+                    </button>
+                </form>
+
+                <!-- SIGN UP FORM -->
+                <form id="signUpForm" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Create Your Account</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">Complete your profile to start shopping at R J Dutta.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                            <input type="text" id="regName" required placeholder="e.g. Rahul Dutta" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-600 text-xs font-bold">+91</span>
+                                <input type="tel" id="regPhone" required maxlength="10" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-r-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+                        <input type="email" id="regEmail" required placeholder="rahul@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Street Address *</label>
+                            <input type="text" id="regStreet" required placeholder="House No, Street, Landmark" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                            <input type="text" id="regCity" required placeholder="e.g. Durgapur" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pincode *</label>
+                            <input type="text" id="regPincode" required maxlength="6" placeholder="713216" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+                            <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password *</label>
+                            <input type="password" id="regConfirmPassword" required minlength="6" placeholder="Re-enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+                        <input type="checkbox" id="regTerms" required class="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-xs text-slate-600 leading-snug">I agree to R J Dutta's <button type="button" onclick="openInfoModal('terms')" class="text-indigo-600 font-semibold hover:underline">Terms & Conditions</button> and Privacy Policy.</span>
+                    </label>
+
+                    <p id="signUpError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-100 p-3 rounded-xl"></p>
+
+                    <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-[0.98]">
+                        Create Account & Enter Store
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN APPLICATION SHELL (Visible after authentication)
+         ===================================================================== -->
+    <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+        <!-- Top Promo Strip -->
+        <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 text-center">
+            <span>🚀 Free Express Delivery on orders above ₹999 | Use code <strong class="text-indigo-400">RJDUTTA10</strong> for 10% OFF!</span>
+        </div>
+
+        <!-- Sticky Main Navbar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-5">
+                    
+                    <!-- Brand Logo -->
+                    <button onclick="navigateTo('shop')" class="flex items-center gap-2.5 shrink-0 text-left group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-indigo-200 group-hover:scale-105 transition-transform">
+                            RJ
+                        </div>
+                        <div class="hidden sm:block">
+                            <span class="block text-lg font-extrabold text-slate-900 leading-tight">R J Dutta</span>
+                            <span class="block text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Electronics</span>
+                        </div>
+                    </button>
+
+                    <!-- Live Search Bar (Desktop) -->
+                    <div class="hidden md:flex flex-1 max-w-lg relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="desktopSearch" 
+                            oninput="handleLiveSearch(this.value)"
+                            placeholder="Search smartphones, headphones, smartwatches..." 
+                            class="w-full pl-11 pr-4 py-2.5 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-full text-sm outline-none transition-all"
+                        >
+                    </div>
+
+                    <!-- Navigation Actions -->
+                    <div class="flex items-center gap-1.5 sm:gap-2.5">
+                        <button onclick="navigateTo('shop')" id="navShopBtn" class="px-3 py-2 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50 transition-colors">
+                            <i class="fa-solid fa-store sm:mr-1.5"></i><span class="hidden sm:inline">Shop</span>
+                        </button>
+
+                        <button onclick="navigateTo('dashboard', 'overview')" id="navDashBtn" class="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+                            <span id="navAvatar" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">U</span>
+                            <span id="navUserName" class="hidden lg:inline max-w-[90px] truncate">Dashboard</span>
+                        </button>
+
+                        <button onclick="navigateTo('dashboard', 'wishlist')" class="relative p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors" title="Wishlist">
+                            <i class="fa-regular fa-heart text-lg"></i>
+                            <span id="navWishlistBadge" class="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
+                        </button>
+
+                        <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2.5 rounded-xl text-sm font-bold shadow-sm shadow-indigo-200 transition-all active:scale-95">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="hidden sm:inline">Cart</span>
+                            <span id="navCartBadge" class="bg-white text-indigo-600 text-xs font-extrabold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+                        </button>
+
+                        <button onclick="handleLogout()" class="p-2.5 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Search Bar (Mobile) -->
+                <div class="md:hidden pb-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 text-sm pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="mobileSearch" 
+                            oninput="handleLiveSearch(this.value)"
+                            placeholder="Search mobiles, headphones, watches..." 
+                            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-full text-sm outline-none"
+                        >
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             3. STOREFRONT VIEW
+             ================================================================= -->
+        <main id="storefrontView" class="flex-1">
+            <!-- Hero Banner -->
+            <section class="bg-slate-900 text-white relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 opacity-95"></div>
+                <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-fire text-amber-400"></i> Mega Tech Festival Live
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                                Upgrade Your Everyday Tech with <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">R J Dutta</span>
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                                Explore curated flagship smartphones, active noise-cancelling headphones, AMOLED smartwatches, and GaN chargers with instant discounts and rapid delivery.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-1">
+                                <button onclick="filterAndScroll('Smartphones')" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-600/30 transition-all active:scale-95">
+                                    <i class="fa-solid fa-mobile-screen-button mr-2"></i>Shop Smartphones
+                                </button>
+                                <button onclick="filterAndScroll('Headphones')" class="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl border border-white/15 backdrop-blur-sm transition-all active:scale-95">
+                                    <i class="fa-solid fa-headphones mr-2"></i>Explore Audio Deals
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hidden lg:grid lg:col-span-5 grid-cols-2 gap-4">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/10 p-5 rounded-3xl">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/30 text-indigo-300 flex items-center justify-center mb-3"><i class="fa-solid fa-percent"></i></div>
+                                <h3 class="font-bold text-lg">Extra 10% OFF</h3>
+                                <p class="text-xs text-slate-300 mt-1">Apply code <strong>RJDUTTA10</strong> in cart</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md border border-white/10 p-5 rounded-3xl">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/30 text-emerald-300 flex items-center justify-center mb-3"><i class="fa-solid fa-shield-check"></i></div>
+                                <h3 class="font-bold text-lg">1-Year Warranty</h3>
+                                <p class="text-xs text-slate-300 mt-1">100% genuine brand sealed boxes</p>
+                            </div>
+                            <div class="col-span-2 bg-gradient-to-r from-indigo-600/40 to-cyan-600/30 backdrop-blur-md border border-white/15 p-5 rounded-3xl flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-indigo-200 font-semibold uppercase">Top Trending</p>
+                                    <h3 class="font-bold text-lg">Flagship 5G & ANC Audio</h3>
+                                </div>
+                                <button onclick="filterAndScroll('All')" class="px-4 py-2 bg-white text-slate-900 font-bold text-xs rounded-xl hover:bg-slate-100">View All</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catalog Section -->
+            <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+                <!-- Controls Bar -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Featured Electronics</h2>
+                        <p id="catalogCount" class="text-sm text-slate-500 mt-0.5">Showing 12 products</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <label for="sortSelect" class="text-xs font-bold text-slate-500 uppercase">Sort by:</label>
+                        <select id="sortSelect" onchange="handleSort(this.value)" class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm cursor-pointer">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="categoryPills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Product Grid -->
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="emptyCatalogState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                    <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">No matching products found</h3>
+                    <p class="text-sm text-slate-500 mt-1 mb-5">Try adjusting your search query or category filter.</p>
+                    <button onclick="resetCatalogFilters()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition-colors">
+                        Reset Filters
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- =================================================================
+             4. USER DASHBOARD VIEW
+             ================================================================= -->
+        <main id="dashboardView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-6">
+                
+                <!-- Dashboard Sidebar -->
+                <aside class="lg:w-64 shrink-0">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm sticky top-24">
+                        <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100">
+                            <div id="dashAvatar" class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">U</div>
+                            <div class="min-w-0">
+                                <h3 id="dashUserName" class="font-bold text-slate-900 truncate">User Name</h3>
+                                <p id="dashUserEmail" class="text-xs text-slate-500 truncate">user@example.com</p>
+                            </div>
+                        </div>
+
+                        <nav class="space-y-1.5" id="dashSidebarNav">
+                            <button onclick="switchDashboardTab('overview')" data-tab="overview" class="dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Overview
+                            </button>
+                            <button onclick="switchDashboardTab('orders')" data-tab="orders" class="dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-box w-5 text-center"></i> My Orders
+                            </button>
+                            <button onclick="switchDashboardTab('wishlist')" data-tab="wishlist" class="dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-heart w-5 text-center"></i> My Wishlist
+                            </button>
+                            <button onclick="switchDashboardTab('addresses')" data-tab="addresses" class="dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-location-dot w-5 text-center"></i> Saved Addresses
+                            </button>
+                            <button onclick="switchDashboardTab('profile')" data-tab="profile" class="dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-user-shield w-5 text-center"></i> Profile & Security
+                            </button>
+                        </nav>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 space-y-2">
+                            <button onclick="navigateTo('shop')" class="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors">
+                                <i class="fa-solid fa-arrow-left"></i> Back to Shop
+                            </button>
+                            <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-xl transition-colors">
+                                <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Dashboard Main Content Panel -->
+                <div class="flex-1 min-w-0">
+                    <!-- Dynamic Dashboard Tab Content -->
+                    <div id="dashContentArea"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =================================================================
+             5. FOOTER (Zero Dead Links - All open Info Modal or Scroll)
+             ================================================================= -->
+        <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 mt-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold">RJ</div>
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white leading-tight">R J Dutta</h3>
+                                <p class="text-[11px] text-indigo-400 font-semibold">Premium Electronics</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Your trusted destination for genuine smartphones, ANC headphones, smartwatches, and fast-charging tech accessories.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-bold text-sm mb-3">Shop Categories</h4>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li><button onclick="filterAndScroll('Smartphones')" class="hover:text-indigo-400 transition-colors">Smartphones</button></li>
+                            <li><button onclick="filterAndScroll('Headphones')" class="hover:text-indigo-400 transition-colors">Headphones & Earbuds</button></li>
+                            <li><button onclick="filterAndScroll('Smartwatches')" class="hover:text-indigo-400 transition-colors">Smartwatches</button></li>
+                            <li><button onclick="filterAndScroll('Accessories')" class="hover:text-indigo-400 transition-colors">Chargers & Power Banks</button></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-bold text-sm mb-3">Customer Support</h4>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li><button onclick="openInfoModal('help')" class="hover:text-indigo-400 transition-colors">Help Center & FAQs</button></li>
+                            <li><button onclick="openInfoModal('returns')" class="hover:text-indigo-400 transition-colors">7-Day Return & Refund Policy</button></li>
+                            <li><button onclick="openInfoModal('warranty')" class="hover:text-indigo-400 transition-colors">Official Brand Warranty</button></li>
+                            <li><button onclick="openInfoModal('contact')" class="hover:text-indigo-400 transition-colors">Contact Us</button></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-bold text-sm mb-3">Headquarters</h4>
+                        <ul class="space-y-2 text-xs text-slate-400">
+                            <li><i class="fa-solid fa-location-dot text-indigo-400 mr-2"></i>City Centre, Durgapur, WB - 713216</li>
+                            <li><i class="fa-solid fa-phone text-indigo-400 mr-2"></i>+91 98765 43210</li>
+                            <li><i class="fa-solid fa-envelope text-indigo-400 mr-2"></i>support@rjdutta.in</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                    <p>© 2026 R J Dutta Electronics. All rights reserved.</p>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 rounded text-slate-300">UPI</span>
+                        <span class="px-2.5 py-1 bg-slate-800 rounded text-slate-300">Visa / RuPay</span>
+                        <span class="px-2.5 py-1 bg-slate-800 rounded text-slate-300">COD</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         6. SLIDE-OVER CART DRAWER
+         ===================================================================== -->
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-extrabold text-slate-900">Shopping Cart</h2>
+                <span id="cartDrawerBadge" class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-0.5 rounded-full">0 items</span>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Banner -->
+        <div id="cartShippingBanner" class="px-5 py-2.5 bg-indigo-50 border-b border-indigo-100 text-xs text-indigo-800 font-medium"></div>
+
+        <!-- Cart Items -->
+        <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+        <!-- Promo & Totals Footer -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3.5">
+            <!-- Promo Code Input -->
+            <div>
+                <div class="flex gap-2">
+                    <input type="text" id="promoCodeInput" placeholder="Promo code (Try RJDUTTA10)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold uppercase outline-none focus:border-indigo-600 bg-white">
+                    <button onclick="applyPromoCode()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors">Apply</button>
+                </div>
+                <p id="promoFeedback" class="text-[11px] text-slate-500 mt-1">Hint: Use code <strong>RJDUTTA10</strong> for 10% OFF</p>
+            </div>
+
+            <div class="space-y-1.5 text-sm pt-2 border-t border-slate-200">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-semibold text-slate-900">₹0</span>
+                </div>
+                <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-600">
+                    <span>Promo Discount (10%)</span>
+                    <span id="cartDiscountAmount" class="font-bold">-₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Shipping</span>
+                    <span id="cartShippingCost" class="font-semibold text-emerald-600">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total</span>
+                    <span id="cartGrandTotal" class="text-indigo-600">₹0</span>
+                </div>
+            </div>
+
+            <button id="proceedCheckoutBtn" onclick="openCheckoutModal()" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-[0.98]">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         7. MODALS (Quick View, Checkout, Order Success, Invoice, Forgot Password, Info)
+         ===================================================================== -->
+
+    <!-- Product Quick-View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeModal('quickViewModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="quickViewBody" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- Full Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeModal('checkoutModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="p-6 sm:p-8">
+                <h2 class="text-2xl font-extrabold text-slate-900">Secure Checkout</h2>
+                <p class="text-sm text-slate-500 mb-6">Confirm your shipping address and payment method.</p>
+
+                <form id="checkoutForm" onsubmit="placeOrder(event)" class="space-y-5">
+                    <!-- Contact Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                            <input type="text" id="chkName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Phone *</label>
+                            <input type="tel" id="chkPhone" required maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
+                            <input type="email" id="chkEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                        </div>
+                    </div>
+
+                    <!-- Saved Address Picker -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Delivery Address *</label>
+                        <div id="chkSavedAddresses" class="space-y-2 mb-3"></div>
+                        <textarea id="chkCustomAddress" rows="2" placeholder="Or enter full delivery address (Street, City, Pincode)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600"></textarea>
+                    </div>
+
+                    <!-- Payment Method Selector -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Payment Method *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="chkPayment" value="UPI" onchange="togglePaymentFields('UPI')" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 text-center transition-all">
+                                    <i class="fa-solid fa-mobile-screen text-indigo-600 text-lg mb-1"></i>
+                                    <div class="text-xs font-bold text-slate-800">UPI Payment</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="chkPayment" value="Card" onchange="togglePaymentFields('Card')" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 text-center transition-all">
+                                    <i class="fa-regular fa-credit-card text-indigo-600 text-lg mb-1"></i>
+                                    <div class="text-xs font-bold text-slate-800">Credit / Debit Card</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="chkPayment" value="Cash on Delivery" onchange="togglePaymentFields('COD')" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 text-center transition-all">
+                                    <i class="fa-solid fa-money-bill-wave text-emerald-600 text-lg mb-1"></i>
+                                    <div class="text-xs font-bold text-slate-800">Cash on Delivery</div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Dynamic Payment Inputs -->
+                        <div id="paymentFieldUPI" class="mt-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Enter UPI ID *</label>
+                            <input type="text" id="chkUpiId" placeholder="e.g. rahul@okicici or 9876543210@ybl" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-indigo-600 bg-white">
+                        </div>
+
+                        <div id="paymentFieldCard" class="hidden mt-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Card Number *</label>
+                                <input type="text" id="chkCardNum" maxlength="19" placeholder="4111 2222 3333 4444" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-indigo-600 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Expiry (MM/YY) *</label>
+                                <input type="text" id="chkCardExp" maxlength="5" placeholder="08/29" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-indigo-600 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">CVV *</label>
+                                <input type="password" id="chkCardCvv" maxlength="3" placeholder="123" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm outline-none focus:border-indigo-600 bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Box -->
+                    <div class="bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-400">Total Payable</p>
+                            <p id="chkSummaryTotal" class="text-2xl font-extrabold text-indigo-400">₹0</p>
+                        </div>
+                        <span id="chkSummaryItems" class="text-xs font-bold bg-white/10 px-3 py-1.5 rounded-full">0 items</span>
+                    </div>
+
+                    <p id="chkError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl"></p>
+
+                    <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-[0.98]">
+                        Place Order Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmed Modal -->
+    <div id="orderConfirmedModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl space-y-5">
+            <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Order Confirmed!</h2>
+                <p class="text-sm text-slate-500 mt-1">Thank you for shopping with <strong>R J Dutta</strong>.</p>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm space-y-2 text-left">
+                <div class="flex justify-between"><span class="text-slate-500">Order ID:</span><strong id="confOrderId" class="text-indigo-600"></strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Payment:</span><strong id="confPayment" class="text-slate-800"></strong></div>
+                <div class="flex justify-between pt-2 border-t border-slate-200"><span class="text-slate-500">Total Paid:</span><strong id="confTotal" class="text-slate-900"></strong></div>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="closeModal('orderConfirmedModal'); navigateTo('dashboard', 'orders');" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition-colors">
+                    Track Order in Dashboard
+                </button>
+                <button onclick="closeModal('orderConfirmedModal'); navigateTo('shop');" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Invoice Modal -->
+    <div id="invoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
+            <button onclick="closeModal('invoiceModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="invoicePrintableArea"></div>
+            <div class="mt-6 flex gap-3">
+                <button onclick="window.print()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl">
+                    <i class="fa-solid fa-print mr-2"></i>Print / Save PDF
+                </button>
+                <button onclick="closeModal('invoiceModal')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('forgotModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-1">Reset Password</h3>
+            <p class="text-xs text-slate-500 mb-5">Enter your registered email address and choose a new password.</p>
+            <form onsubmit="handleForgotPassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Registered Email *</label>
+                    <input type="email" id="forgotEmail" required placeholder="rahul@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">New Password *</label>
+                    <input type="password" id="forgotNewPass" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                </div>
+                <p id="forgotError" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-xl"></p>
+                <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl">Reset Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Info Modal (Footer Links & Terms) -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal('infoModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="infoModalTitle" class="text-xl font-extrabold text-slate-900 mb-3"></h3>
+            <div id="infoModalBody" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+            <button onclick="closeModal('infoModal')" class="mt-6 w-full py-2.5 bg-slate-900 text-white font-bold text-sm rounded-xl">Got It</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         8. JAVASCRIPT APPLICATION ENGINE
+         ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // A. Storage Keys & Helpers
+        // ---------------------------------------------------------------------
+        const STORAGE_USERS = 'rjdutta_users_v2';
+        const STORAGE_ACTIVE = 'rjdutta_active_email_v2';
+        const FREE_SHIPPING_MIN = 999;
+        const SHIPPING_FEE = 79;
+
+        const formatINR = (num) => '₹' + Number(num || 0).toLocaleString('en-IN');
+
+        // Clean SVG Fallback generator for images
+        function getFallbackSVG(category) {
+            const icons = {
+                'Smartphones': `<rect x="70" y="25" width="60" height="110" rx="10" fill="#1E293B"/><rect x="75" y="32" width="50" height="96" rx="6" fill="#4F46E5"/><circle cx="100" cy="40" r="2.5" fill="#0F172A"/>`,
+                'Headphones': `<path d="M55 95 C55 50 145 50 145 95" fill="none" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/><rect x="44" y="88" width="22" height="42" rx="10" fill="#4F46E5"/><rect x="134" y="88" width="22" height="42" rx="10" fill="#4F46E5"/>`,
+                'Smartwatches': `<rect x="82" y="20" width="36" height="120" rx="8" fill="#334155"/><rect x="65" y="45" width="70" height="70" rx="18" fill="#0F172A" stroke="#4F46E5" stroke-width="4"/><text x="100" y="86" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="bold" font-family="sans-serif">10:09</text>`,
+                'Accessories': `<rect x="65" y="40" width="70" height="85" rx="12" fill="#1E293B"/><path d="M104 62 L90 85 L100 85 L96 105 L112 80 L101 80 Z" fill="#38BDF8"/>`
+            };
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160"><rect width="200" height="160" fill="#F1F5F9"/>${icons[category] || icons['Accessories']}</svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // ---------------------------------------------------------------------
+        // B. 12 Curated Electronics Products
+        // ---------------------------------------------------------------------
+        const PRODUCTS = [
+            {
+                id: 1, name: "RJD ProMax 5G (256GB)", category: "Smartphones", price: 54999, mrp: 64999, rating: 4.9, reviews: 248, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80",
+                colors: ["Midnight Black", "Cobalt Blue", "Titanium Silver"],
+                description: "Flagship 5G smartphone featuring a silky-smooth 120Hz AMOLED display, ultra-fast octa-core processor, and 108MP pro-grade OIS camera.",
+                specs: ["6.7-inch 120Hz AMOLED Display", "12GB RAM + 256GB UFS 4.0 Storage", "5000mAh Battery + 80W Fast Charge", "1-Year Official Brand Warranty"]
+            },
+            {
+                id: 2, name: "SonicPulse ANC Wireless Headphones", category: "Headphones", price: 4999, mrp: 7999, rating: 4.8, reviews: 185, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+                colors: ["Matte Black", "Indigo Navy", "Pearl White"],
+                description: "Studio-grade over-ear wireless headphones with 45dB Hybrid Active Noise Cancellation and 60-hour battery life.",
+                specs: ["45dB Active Noise Cancellation", "60 Hours Non-Stop Playtime", "Bluetooth 5.3 + Dual Pairing", "Memory Foam Ear Cushions"]
+            },
+            {
+                id: 3, name: "Galaxy Nova S25 Ultra 5G", category: "Smartphones", price: 78999, mrp: 89999, rating: 4.9, reviews: 312, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80",
+                colors: ["Titanium Gray", "Emerald Green", "Obsidian"],
+                description: "Crafted with an aerospace titanium frame and a 200MP quad-camera system for unrivaled mobile photography.",
+                specs: ["6.8-inch QHD+ Dynamic AMOLED", "12GB RAM + 512GB Storage", "200MP Quad Camera System", "IP68 Water & Dust Resistant"]
+            },
+            {
+                id: 4, name: "AirBeats Pro 3 TWS Earbuds", category: "Headphones", price: 2299, mrp: 3999, rating: 4.7, reviews: 420, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+                colors: ["Glacier White", "Carbon Black"],
+                description: "True wireless stereo earbuds engineered for crystal-clear voice calls, deep punchy bass, and ergonomic all-day comfort.",
+                specs: ["Quad-Mic ENC Clear Calling", "40 Hours Total Battery Backup", "45ms Low-Latency Gaming Mode", "IPX5 Sweat Resistant"]
+            },
+            {
+                id: 5, name: "ChronoFit AMOLED Smartwatch", category: "Smartwatches", price: 3499, mrp: 5999, rating: 4.6, reviews: 164, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+                colors: ["Jet Black", "Silver Mesh", "Midnight Blue"],
+                description: "Sleek smartwatch with Always-On AMOLED display, Bluetooth calling, and 24/7 heart-rate & SpO2 health tracking.",
+                specs: ["1.43-inch Round AMOLED Display", "Bluetooth Calling & Built-in Mic", "100+ Sports Modes", "Up to 10 Days Battery Life"]
+            },
+            {
+                id: 6, name: "VoltMax 20000mAh Power Bank", category: "Accessories", price: 1699, mrp: 2499, rating: 4.8, reviews: 290, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",
+                colors: ["Slate Black", "Metallic Blue"],
+                description: "High-capacity 20000mAh portable power bank with 22.5W PD fast charging and smart LED percentage readout.",
+                specs: ["20000mAh Li-Polymer Battery", "22.5W PD & QC 3.0 Fast Charge", "Charge 3 Devices Simultaneously", "Smart Digital LED Display"]
+            },
+            {
+                id: 7, name: "PixelLite 9A 5G (128GB)", category: "Smartphones", price: 32999, mrp: 38999, rating: 4.7, reviews: 138, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+                colors: ["Ocean Blue", "Porcelain White", "Charcoal"],
+                description: "Clean Android experience paired with intelligent AI Night-Sight photography and a vibrant 120Hz OLED display.",
+                specs: ["6.3-inch OLED 120Hz Display", "8GB RAM + 128GB Storage", "AI Night-Sight Dual Camera", "5 Years Security Updates"]
+            },
+            {
+                id: 8, name: "BassKing Studio Pro Headphones", category: "Headphones", price: 3299, mrp: 4999, rating: 4.5, reviews: 112, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+                colors: ["Royal Blue", "Stealth Black"],
+                description: "Powered by 40mm dynamic drivers for deep bass and studio-grade clarity, ideal for music lovers and creators.",
+                specs: ["40mm Dynamic Bass Drivers", "50 Hours Playtime + USB-C", "Foldable Lightweight Design", "Includes 3.5mm AUX Cable"]
+            },
+            {
+                id: 9, name: "TurboCharge 65W GaN Charger", category: "Accessories", price: 1999, mrp: 2999, rating: 4.9, reviews: 215, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80",
+                colors: ["Pure White", "Graphite"],
+                description: "Compact 3-port GaN wall adapter capable of fast-charging laptops, tablets, and smartphones simultaneously.",
+                specs: ["65W Ultra-Fast GaN Tech", "2x USB-C + 1x USB-A Ports", "Multi-Layer Surge Protection", "Indian 3-Pin Compatible"]
+            },
+            {
+                id: 10, name: "ActivePulse Ultra Smartwatch", category: "Smartwatches", price: 4599, mrp: 6999, rating: 4.8, reviews: 95, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+                colors: ["Alpine Orange", "Titanium Black"],
+                description: "Built for adventure with integrated GPS, rugged metallic bezel, and 5ATM swim-proof water resistance.",
+                specs: ["Built-in GPS & Compass", "5ATM Swim-Proof Rating", "1.5-inch Bright AMOLED", "14-Day Extended Battery"]
+            },
+            {
+                id: 11, name: "RedmiX Note 15 5G (128GB)", category: "Smartphones", price: 17999, mrp: 21999, rating: 4.6, reviews: 510, stock: "In Stock",
+                image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80",
+                colors: ["Prism Violet", "Graphite Gray"],
+                description: "Unbeatable everyday 5G smartphone packing a massive 5500mAh battery and a large 120Hz FHD+ screen.",
+                specs: ["6.67-inch FHD+ 120Hz Display", "8GB RAM + 128GB Storage", "5500mAh + 45W Charger In-Box", "50MP AI Dual Camera"]
+            },
+            {
+                id: 12, name: "StealthPods Gaming TWS", category: "Headphones", price: 1499, mrp: 2799, rating: 4.5, reviews: 176, stock: "Only 4 Left",
+                image: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80",
+                colors: ["Neon Black", "Cyber Green"],
+                description: "Zero-lag 40ms gaming earbuds with futuristic LED accents and immersive spatial audio.",
+                specs: ["40ms Ultra Low-Latency Mode", "35 Hours Total Playback", "Bluetooth 5.3 Instant Pairing", "Smart Touch Controls"]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // C. Global Runtime State
+        // ---------------------------------------------------------------------
+        let currentUser = null;
+        let currentView = 'shop'; // 'shop' | 'dashboard'
+        let currentDashTab = 'overview';
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let sortBy = 'featured';
+        let promoApplied = false;
+        let quickViewState = { productId: null, qty: 1, color: '' };
+
+        // ---------------------------------------------------------------------
+        // D. LocalStorage User Database Helpers
+        // ---------------------------------------------------------------------
+        function getAllUsers() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; }
+            catch { return []; }
+        }
+
+        function saveAllUsers(users) {
+            localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        }
+
+        function persistCurrentUser() {
+            if (!currentUser) return;
+            const users = getAllUsers();
+            const idx = users.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+            if (idx !== -1) users[idx] = currentUser;
+            else users.push(currentUser);
+            saveAllUsers(users);
+            localStorage.setItem(STORAGE_ACTIVE, currentUser.email);
+        }
+
+        // ---------------------------------------------------------------------
+        // E. Authentication Logic (Sign In, Sign Up, Demo Login, Forgot Password)
+        // ---------------------------------------------------------------------
+        function switchAuthTab(tab) {
+            const btnIn = document.getElementById('authTabSignIn');
+            const btnUp = document.getElementById('authTabSignUp');
+            const formIn = document.getElementById('signInForm');
+            const formUp = document.getElementById('signUpForm');
+
+            if (tab === 'signin') {
+                btnIn.className = 'py-2.5 text-sm font-bold rounded-xl bg-white text-indigo-600 shadow-sm transition-all';
+                btnUp.className = 'py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition-all';
+                formIn.classList.remove('hidden');
+                formUp.classList.add('hidden');
+            } else {
+                btnUp.className = 'py-2.5 text-sm font-bold rounded-xl bg-white text-indigo-600 shadow-sm transition-all';
+                btnIn.className = 'py-2.5 text-sm font-bold rounded-xl text-slate-500 hover:text-slate-800 transition-all';
+                formUp.classList.remove('hidden');
+                formIn.classList.add('hidden');
+            }
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const street = document.getElementById('regStreet').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+            const pincode = document.getElementById('regPincode').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const terms = document.getElementById('regTerms').checked;
+            const errEl = document.getElementById('signUpError');
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                errEl.textContent = "Please enter a valid 10-digit Indian mobile number.";
+                errEl.classList.remove('hidden'); return;
+            }
+            if (!/^[0-9]{6}$/.test(pincode)) {
+                errEl.textContent = "Please enter a valid 6-digit pincode.";
+                errEl.classList.remove('hidden'); return;
+            }
+            if (password !== confirmPassword) {
+                errEl.textContent = "Passwords do not match. Please re-enter.";
+                errEl.classList.remove('hidden'); return;
+            }
+            if (!terms) {
+                errEl.textContent = "Please accept the Terms & Conditions to continue.";
+                errEl.classList.remove('hidden'); return;
+            }
+
+            const users = getAllUsers();
+            if (users.some(u => u.email === email || u.phone === phone)) {
+                errEl.textContent = "An account with this email or phone already exists. Please Sign In.";
+                errEl.classList.remove('hidden'); return;
+            }
+
+            errEl.classList.add('hidden');
+            const newUser = {
+                name, phone, email, password,
+                addresses: [{ id: 'addr_' + Date.now(), label: 'Home', text: `${street}, ${city} - ${pincode}`, isDefault: true }],
+                cart: [],
+                wishlist: [],
+                orders: []
+            };
+
+            users.push(newUser);
+            saveAllUsers(users);
+            loginUser(newUser, `Account created! Welcome to R J Dutta, ${name}.`);
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('signInIdentifier').value.trim().toLowerCase();
+            const password = document.getElementById('signInPassword').value;
+            const errEl = document.getElementById('signInError');
+
+            const users = getAllUsers();
+            const found = users.find(u => (u.email.toLowerCase() === identifier || u.phone === identifier) && u.password === password);
+
+            if (!found) {
+                errEl.textContent = "Invalid email/phone or password. Try One-Click Demo Login or Sign Up.";
+                errEl.classList.remove('hidden'); return;
+            }
+
+            errEl.classList.add('hidden');
+            loginUser(found, `Welcome back, ${found.name}!`);
+        }
+
+        function handleDemoLogin() {
+            const demoEmail = 'demo@rjdutta.in';
+            const users = getAllUsers();
+            let demoUser = users.find(u => u.email === demoEmail);
+
+            if (!demoUser) {
+                demoUser = {
+                    name: "Rahul Dutta",
+                    phone: "9876543210",
+                    email: demoEmail,
+                    password: "password123",
+                    addresses: [
+                        { id: 'addr_demo_1', label: 'Home', text: 'Sector 2B, Bidhannagar, Durgapur, WB - 713212', isDefault: true },
+                        { id: 'addr_demo_2', label: 'Office', text: 'City Centre Tech Park, Durgapur, WB - 713216', isDefault: false }
+                    ],
+                    cart: [],
+                    wishlist: [2, 5],
+                    orders: [
+                        {
+                            id: 'RJD-2026-4821',
+                            date: '01 Dec 2026',
+                            items: [{ productId: 2, name: "SonicPulse ANC Wireless Headphones", price: 4999, qty: 1, color: "Matte Black" }],
+                            subtotal: 4999, discount: 0, shipping: 0, total: 4999,
+                            paymentMethod: 'UPI',
+                            address: 'Sector 2B, Bidhannagar, Durgapur, WB - 713212',
+                            status: 'Shipped', // Order Placed | Packed | Shipped | Delivered | Cancelled
+                            step: 3
+                        }
+                    ]
+                };
+                users.push(demoUser);
+                saveAllUsers(users);
+            }
+
+            loginUser(demoUser, "Logged in with Demo Account (Rahul Dutta)!");
+        }
+
+        function openForgotModal() {
+            document.getElementById('forgotError').classList.add('hidden');
+            openModal('forgotModal');
+        }
+
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+            const newPass = document.getElementById('forgotNewPass').value;
+            const errEl = document.getElementById('forgotError');
+
+            const users = getAllUsers();
+            const user = users.find(u => u.email.toLowerCase() === email);
+            if (!user) {
+                errEl.textContent = "No account found with this email address.";
+                errEl.classList.remove('hidden'); return;
+            }
+            user.password = newPass;
+            saveAllUsers(users);
+            closeModal('forgotModal');
+            showToast("Password reset successfully! You can now Sign In.");
+        }
+
+        function loginUser(user, toastMsg) {
+            currentUser = user;
+            localStorage.setItem(STORAGE_ACTIVE, user.email);
+            document.getElementById('authGate').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            syncAllUI();
+            navigateTo('shop');
+            if (toastMsg) showToast(toastMsg);
+        }
+
+        function handleLogout() {
+            localStorage.removeItem(STORAGE_ACTIVE);
+            currentUser = null;
+            promoApplied = false;
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('authGate').classList.remove('hidden');
+            switchAuthTab('signin');
+            showToast("Logged out successfully.");
+        }
+
+        // ---------------------------------------------------------------------
+        // F. Navigation & View Switching
+        // ---------------------------------------------------------------------
+        function navigateTo(view, dashTab = 'overview') {
+            currentView = view;
+            const shopView = document.getElementById('storefrontView');
+            const dashView = document.getElementById('dashboardView');
+            const navShopBtn = document.getElementById('navShopBtn');
+            const navDashBtn = document.getElementById('navDashBtn');
+
+            if (view === 'shop') {
+                shopView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                navShopBtn.className = 'px-3 py-2 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50 transition-colors';
+                navDashBtn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors';
+                renderCatalog();
+            } else {
+                shopView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                navDashBtn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50 transition-colors';
+                navShopBtn.className = 'px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors';
+                switchDashboardTab(dashTab);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function syncAllUI() {
+            if (!currentUser) return;
+            const initials = currentUser.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'U';
+            document.getElementById('navAvatar').textContent = initials;
+            document.getElementById('navUserName').textContent = currentUser.name.split(' ')[0];
+            document.getElementById('dashAvatar').textContent = initials;
+            document.getElementById('dashUserName').textContent = currentUser.name;
+            document.getElementById('dashUserEmail').textContent = currentUser.email;
+
+            const cartQty = currentUser.cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('navCartBadge').textContent = cartQty;
+            document.getElementById('navWishlistBadge').textContent = currentUser.wishlist.length;
+
+            renderCartDrawer();
+            if (currentView === 'shop') renderCatalog();
+            else renderDashboardTab();
+        }
+
+        // ---------------------------------------------------------------------
+        // G. Storefront Catalog, Filtering, Search & Quick-View
+        // ---------------------------------------------------------------------
+        function renderCategoryPills() {
+            const cats = ['All', 'Smartphones', 'Headphones', 'Smartwatches', 'Accessories'];
+            document.getElementById('categoryPills').innerHTML = cats.map(c => `
+                <button onclick="setCategory('${c}')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                    activeCategory === c
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50'
+                }">${c}</button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCatalog();
+        }
+
+        function filterAndScroll(cat) {
+            if (currentView !== 'shop') navigateTo('shop');
+            activeCategory = cat;
+            renderCatalog();
+            setTimeout(() => {
+                document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+        }
+
+        function handleSort(val) {
+            sortBy = val;
+            renderCatalog();
+        }
+
+        function handleLiveSearch(val) {
+            searchQuery = val;
+            document.getElementById('desktopSearch').value = val;
+            document.getElementById('mobileSearch').value = val;
+            if (currentView !== 'shop' && val.trim().length > 0) {
+                navigateTo('shop');
+            } else {
+                renderCatalog();
+            }
+        }
+
+        function resetCatalogFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            sortBy = 'featured';
+            document.getElementById('desktopSearch').value = '';
+            document.getElementById('mobileSearch').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            renderCategoryPills();
+            const grid = document.getElementById('productGrid');
+            const empty = document.getElementById('emptyCatalogState');
+
+            let list = PRODUCTS.filter(p => {
+                const matchCat = activeCategory === 'All' || p.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+            document.getElementById('catalogCount').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+                const isWish = currentUser && currentUser.wishlist.includes(p.id);
+                const fallback = getFallbackSVG(p.category);
+                return `
+                    <div class="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-200 transition-all duration-300 flex flex-col">
+                        <div class="relative h-52 bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+                            <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">-${discount}%</span>
+                            <button onclick="event.stopPropagation(); toggleWishlist(${p.id});" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90" title="Toggle Wishlist">
+                                <i class="${isWish ? 'fa-solid text-rose-500' : 'fa-regular text-slate-600'} fa-heart"></i>
+                            </button>
+                            <span class="absolute bottom-3 left-3 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${p.stock}</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">${p.category}</span>
+                                <span class="font-bold text-amber-500"><i class="fa-solid fa-star text-[11px]"></i> ${p.rating} <span class="text-slate-400 font-normal">(${p.reviews})</span></span>
+                            </div>
+                            <h3 onclick="openQuickView(${p.id})" class="font-bold text-slate-900 text-base leading-snug mb-2 cursor-pointer hover:text-indigo-600 line-clamp-2">${p.name}</h3>
+                            <div class="mt-auto pt-2">
+                                <div class="flex items-baseline gap-2 mb-3.5">
+                                    <span class="text-xl font-extrabold text-slate-900">${formatINR(p.price)}</span>
+                                    <span class="text-xs text-slate-400 line-through">${formatINR(p.mrp)}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="addToCart(${p.id}, 1)" class="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors">
+                                        Add to Cart
+                                    </button>
+                                    <button onclick="buyNow(${p.id}, 1)" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
+                                        Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openQuickView(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            quickViewState = { productId: p.id, qty: 1, color: p.colors[0] };
+            const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+            const fallback = getFallbackSVG(p.category);
+
+            document.getElementById('quickViewBody').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <div class="rounded-2xl overflow-hidden bg-slate-100 h-64 sm:h-72">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-full">${p.category}</span>
+                            <span class="text-amber-500 text-xs font-bold"><i class="fa-solid fa-star"></i> ${p.rating} (${p.reviews})</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 leading-tight">${p.name}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${p.description}</p>
+                        <div class="flex items-baseline gap-2.5">
+                            <span class="text-2xl font-extrabold text-indigo-600">${formatINR(p.price)}</span>
+                            <span class="text-sm text-slate-400 line-through">${formatINR(p.mrp)}</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Save ${discount}%</span>
+                        </div>
+
+                        <!-- Color Selector -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-700 mb-1.5">Color: <span id="qvSelectedColor" class="text-indigo-600">${p.colors[0]}</span></p>
+                            <div class="flex flex-wrap gap-2">
+                                ${p.colors.map((c, idx) => `
+                                    <button type="button" onclick="selectQvColor('${c}', this)" class="qv-color-btn px-3 py-1.5 rounded-lg text-xs font-semibold border ${idx === 0 ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 text-slate-600'}">${c}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Quantity Picker -->
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-bold text-slate-700">Quantity:</span>
+                            <div class="flex items-center border border-slate-200 rounded-xl overflow-hidden">
+                                <button type="button" onclick="changeQvQty(-1)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700">-</button>
+                                <span id="qvQtyVal" class="px-4 text-sm font-bold">1</span>
+                                <button type="button" onclick="changeQvQty(1)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 font-bold text-slate-700">+</button>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-1 pt-2 border-t border-slate-100">
+                            ${p.specs.map(s => `<li class="text-xs text-slate-600 flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-[10px]"></i>${s}</li>`).join('')}
+                        </ul>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-2">
+                            <button onclick="addToCart(${p.id}, quickViewState.qty, quickViewState.color); closeModal('quickViewModal');" class="py-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">Add to Cart</button>
+                            <button onclick="closeModal('quickViewModal'); buyNow(${p.id}, quickViewState.qty, quickViewState.color);" class="py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openModal('quickViewModal');
+        }
+
+        function selectQvColor(color, btn) {
+            quickViewState.color = color;
+            document.getElementById('qvSelectedColor').textContent = color;
+            document.querySelectorAll('.qv-color-btn').forEach(b => b.className = 'qv-color-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600');
+            btn.className = 'qv-color-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-600 bg-indigo-50 text-indigo-700';
+        }
+
+        function changeQvQty(delta) {
+            quickViewState.qty = Math.max(1, quickViewState.qty + delta);
+            document.getElementById('qvQtyVal').textContent = quickViewState.qty;
+        }
+
+        // ---------------------------------------------------------------------
+        // H. Wishlist & Cart Management
+        // ---------------------------------------------------------------------
+        function toggleWishlist(productId) {
+            if (!currentUser) return;
+            const idx = currentUser.wishlist.indexOf(productId);
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (idx === -1) {
+                currentUser.wishlist.push(productId);
+                showToast(`Added "${p.name}" to Wishlist`);
+            } else {
+                currentUser.wishlist.splice(idx, 1);
+                showToast(`Removed "${p.name}" from Wishlist`);
+            }
+            persistCurrentUser();
+            syncAllUI();
+        }
+
+        function addToCart(productId, qty = 1, color = null) {
+            if (!currentUser) return;
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            const chosenColor = color || p.colors[0];
+            const existing = currentUser.cart.find(i => i.productId === productId && i.color === chosenColor);
+            if (existing) existing.qty += qty;
+            else currentUser.cart.push({ productId, qty, color: chosenColor });
+
+            persistCurrentUser();
+            syncAllUI();
+            showToast(`Added "${p.name}" to Cart!`);
+        }
+
+        function buyNow(productId, qty = 1, color = null) {
+            addToCart(productId, qty, color);
+            openCheckoutModal();
+        }
+
+        function updateCartQty(index, delta) {
+            currentUser.cart[index].qty += delta;
+            if (currentUser.cart[index].qty <= 0) currentUser.cart.splice(index, 1);
+            persistCurrentUser();
+            syncAllUI();
+        }
+
+        function removeCartItem(index) {
+            currentUser.cart.splice(index, 1);
+            persistCurrentUser();
+            syncAllUI();
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            const fb = document.getElementById('promoFeedback');
+            if (code === 'RJDUTTA10') {
+                promoApplied = true;
+                fb.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Code RJDUTTA10 applied! 10% OFF active.</span>`;
+                showToast("Promo code RJDUTTA10 applied (10% OFF)!");
+            } else {
+                promoApplied = false;
+                fb.innerHTML = `<span class="text-red-600 font-semibold">Invalid code. Try <strong>RJDUTTA10</strong> for 10% OFF.</span>`;
+            }
+            renderCartDrawer();
+        }
+
+        function calculateCartTotals() {
+            if (!currentUser) return { count: 0, subtotal: 0, discount: 0, shipping: 0, total: 0 };
+            let count = 0, subtotal = 0;
+            currentUser.cart.forEach(item => {
+                const p = PRODUCTS.find(x => x.id === item.productId);
+                if (p) { count += item.qty; subtotal += p.price * item.qty; }
+            });
+            const discount = promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const afterDiscount = subtotal - discount;
+            const shipping = (afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_MIN) ? 0 : SHIPPING_FEE;
+            return { count, subtotal, discount, shipping, total: afterDiscount + shipping };
+        }
+
+        function renderCartDrawer() {
+            if (!currentUser) return;
+            const { count, subtotal, discount, shipping, total } = calculateCartTotals();
+            document.getElementById('cartDrawerBadge').textContent = `${count} item${count === 1 ? '' : 's'}`;
+
+            const shipBanner = document.getElementById('cartShippingBanner');
+            if (subtotal === 0) shipBanner.innerHTML = `<i class="fa-solid fa-truck-fast mr-1.5"></i>Enjoy <strong>FREE Delivery</strong> on orders above ₹999!`;
+            else if (shipping === 0) shipBanner.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>You unlocked <strong>FREE Express Delivery!</strong>`;
+            else shipBanner.innerHTML = `<i class="fa-solid fa-truck-fast mr-1.5"></i>Add <strong>${formatINR(FREE_SHIPPING_MIN - (subtotal - discount))}</strong> more for FREE Delivery.`;
+
+            const listEl = document.getElementById('cartItemsList');
+            const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+
+            if (currentUser.cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mb-3"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h4 class="font-bold text-slate-900">Your cart is empty</h4>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">Add smartphones, headphones, or accessories to get started.</p>
+                        <button onclick="toggleCartDrawer(false); navigateTo('shop');" class="px-5 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">Explore Store</button>
+                    </div>`;
+                checkoutBtn.disabled = true;
+            } else {
+                listEl.innerHTML = currentUser.cart.map((item, idx) => {
+                    const p = PRODUCTS.find(x => x.id === item.productId);
+                    if (!p) return '';
+                    const fb = getFallbackSVG(p.category);
+                    return `
+                        <div class="flex gap-3 p-3 rounded-2xl border border-slate-200 bg-white">
+                            <img src="${p.image}" onerror="this.onerror=null;this.src='${fb}'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-100">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start gap-2">
+                                    <h4 class="text-xs font-bold text-slate-900 truncate">${p.name}</h4>
+                                    <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                                <p class="text-[11px] text-slate-500">${item.color}</p>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="text-sm font-extrabold text-indigo-600">${formatINR(p.price * item.qty)}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">-</button>
+                                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                        <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+                checkoutBtn.disabled = false;
+            }
+
+            document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+            const discRow = document.getElementById('cartDiscountRow');
+            if (discount > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('cartDiscountAmount').textContent = '-' + formatINR(discount);
+            } else discRow.classList.add('hidden');
+            document.getElementById('cartShippingCost').textContent = shipping === 0 ? 'FREE' : formatINR(shipping);
+            document.getElementById('cartGrandTotal').textContent = formatINR(total);
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (open) { overlay.classList.remove('hidden'); drawer.classList.remove('translate-x-full'); }
+            else { overlay.classList.add('hidden'); drawer.classList.add('translate-x-full'); }
+        }
+
+        // ---------------------------------------------------------------------
+        // I. Checkout & Order Placement
+        // ---------------------------------------------------------------------
+        function openCheckoutModal() {
+            if (!currentUser || currentUser.cart.length === 0) return;
+            toggleCartDrawer(false);
+
+            document.getElementById('chkName').value = currentUser.name;
+            document.getElementById('chkPhone').value = currentUser.phone;
+            document.getElementById('chkEmail').value = currentUser.email;
+
+            // Populate Saved Addresses
+            const savedBox = document.getElementById('chkSavedAddresses');
+            const defaultAddr = currentUser.addresses.find(a => a.isDefault) || currentUser.addresses[0];
+            if (currentUser.addresses.length > 0) {
+                savedBox.innerHTML = currentUser.addresses.map(a => `
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 cursor-pointer bg-slate-50">
+                        <input type="radio" name="savedAddrPick" value="${a.text.replace(/"/g, '&quot;')}" ${a.id === defaultAddr.id ? 'checked' : ''} onchange="document.getElementById('chkCustomAddress').value = this.value" class="mt-0.5 text-indigo-600">
+                        <div class="text-xs">
+                            <span class="font-bold text-slate-900">${a.label}</span> ${a.isDefault ? '<span class="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-bold ml-1">Default</span>' : ''}
+                            <p class="text-slate-600 mt-0.5">${a.text}</p>
+                        </div>
+                    </label>
+                `).join('');
+                document.getElementById('chkCustomAddress').value = defaultAddr.text;
+            } else {
+                savedBox.innerHTML = '';
+                document.getElementById('chkCustomAddress').value = '';
+            }
+
+            const { count, total } = calculateCartTotals();
+            document.getElementById('chkSummaryTotal').textContent = formatINR(total);
+            document.getElementById('chkSummaryItems').textContent = `${count} item${count === 1 ? '' : 's'}`;
+            document.getElementById('chkError').classList.add('hidden');
+            openModal('checkoutModal');
+        }
+
+        function togglePaymentFields(method) {
+            document.getElementById('paymentFieldUPI').classList.toggle('hidden', method !== 'UPI');
+            document.getElementById('paymentFieldCard').classList.toggle('hidden', method !== 'Card');
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('chkName').value.trim();
+            const phone = document.getElementById('chkPhone').value.trim();
+            const address = document.getElementById('chkCustomAddress').value.trim();
+            const payment = document.querySelector('input[name="chkPayment"]:checked').value;
+            const errEl = document.getElementById('chkError');
+
+            if (!name || !/^[0-9]{10}$/.test(phone) || !address) {
+                errEl.textContent = "Please enter valid name, 10-digit phone number, and delivery address.";
+                errEl.classList.remove('hidden'); return;
+            }
+            if (payment === 'UPI' && !document.getElementById('chkUpiId').value.trim().includes('@')) {
+                errEl.textContent = "Please enter a valid UPI ID (e.g. name@upi).";
+                errEl.classList.remove('hidden'); return;
+            }
+            if (payment === 'Card') {
+                const num = document.getElementById('chkCardNum').value.replace(/\s+/g, '');
+                const exp = document.getElementById('chkCardExp').value.trim();
+                const cvv = document.getElementById('chkCardCvv').value.trim();
+                if (num.length < 12 || !exp || cvv.length < 3) {
+                    errEl.textContent = "Please enter valid card number, expiry, and 3-digit CVV.";
+                    errEl.classList.remove('hidden'); return;
+                }
+            }
+
+            errEl.classList.add('hidden');
+            const { subtotal, discount, shipping, total } = calculateCartTotals();
+            const orderItems = currentUser.cart.map(i => {
+                const p = PRODUCTS.find(x => x.id === i.productId);
+                return { productId: i.productId, name: p.name, price: p.price, qty: i.qty, color: i.color };
+            });
+
+            const orderId = 'RJD-2026-' + Math.floor(1000 + Math.random() * 9000);
+            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            const newOrder = {
+                id: orderId, date: today, items: orderItems,
+                subtotal, discount, shipping, total,
+                paymentMethod: payment, address,
+                status: 'Order Placed', step: 1
+            };
+
+            currentUser.orders.unshift(newOrder);
+            currentUser.cart = [];
+            promoApplied = false;
+            document.getElementById('promoCodeInput').value = '';
+            persistCurrentUser();
+            syncAllUI();
+
+            closeModal('checkoutModal');
+            document.getElementById('confOrderId').textContent = orderId;
+            document.getElementById('confPayment').textContent = payment;
+            document.getElementById('confTotal').textContent = formatINR(total);
+            openModal('orderConfirmedModal');
+        }
+
+        // ---------------------------------------------------------------------
+        // J. User Dashboard (5 Complete Sections)
+        // ---------------------------------------------------------------------
+        function switchDashboardTab(tab) {
+            currentDashTab = tab;
+            document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-md shadow-indigo-200 transition-colors';
+                } else {
+                    btn.className = 'dash-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors';
+                }
+            });
+            renderDashboardTab();
+        }
+
+        function renderDashboardTab() {
+            const area = document.getElementById('dashContentArea');
+            if (!currentUser) return;
+
+            if (currentDashTab === 'overview') {
+                const totalSpent = currentUser.orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
+                area.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Dashboard Overview</h2>
+                            <p class="text-sm text-slate-500">Welcome back, ${currentUser.name}. Here is your account summary.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3"><i class="fa-solid fa-box"></i></div>
+                                <p class="text-xs text-slate-500 font-semibold">Total Orders</p>
+                                <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${currentUser.orders.length}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                                <p class="text-xs text-slate-500 font-semibold">Total Spent</p>
+                                <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${formatINR(totalSpent)}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center mb-3"><i class="fa-solid fa-heart"></i></div>
+                                <p class="text-xs text-slate-500 font-semibold">Wishlist Items</p>
+                                <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${currentUser.wishlist.length}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i class="fa-solid fa-location-dot"></i></div>
+                                <p class="text-xs text-slate-500 font-semibold">Saved Addresses</p>
+                                <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${currentUser.addresses.length}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900">Recent Orders</h3>
+                                <button onclick="switchDashboardTab('orders')" class="text-xs font-bold text-indigo-600 hover:underline">View All</button>
+                            </div>
+                            ${currentUser.orders.length === 0 ? `
+                                <div class="p-10 text-center text-sm text-slate-500">No orders placed yet. <button onclick="navigateTo('shop')" class="text-indigo-600 font-bold hover:underline">Start shopping</button></div>
+                            ` : `
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                                            <tr>
+                                                <th class="px-5 py-3">Order ID</th>
+                                                <th class="px-5 py-3">Date</th>
+                                                <th class="px-5 py-3">Total</th>
+                                                <th class="px-5 py-3">Status</th>
+                                                <th class="px-5 py-3 text-right">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-100">
+                                            ${currentUser.orders.slice(0, 5).map(o => `
+                                                <tr>
+                                                    <td class="px-5 py-3.5 font-bold text-indigo-600">${o.id}</td>
+                                                    <td class="px-5 py-3.5 text-slate-600">${o.date}</td>
+                                                    <td class="px-5 py-3.5 font-bold text-slate-900">${formatINR(o.total)}</td>
+                                                    <td class="px-5 py-3.5">${getStatusBadge(o.status)}</td>
+                                                    <td class="px-5 py-3.5 text-right">
+                                                        <button onclick="switchDashboardTab('orders')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">View</button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            `}
+                        </div>
+                    </div>`;
+            }
+
+            else if (currentDashTab === 'orders') {
+                const steps = ['Order Placed', 'Packed', 'Shipped', 'Delivered'];
+                area.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">My Orders & Tracking</h2>
+                            <p class="text-sm text-slate-500">Track shipments, download invoices, or manage active orders.</p>
+                        </div>
+                        ${currentUser.orders.length === 0 ? `
+                            <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
+                                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400 text-2xl mb-3"><i class="fa-solid fa-box-open"></i></div>
+                                <h3 class="font-bold text-slate-900">No orders yet</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-5">Your order history and live tracking will appear here.</p>
+                                <button onclick="navigateTo('shop')" class="px-6 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">Shop Now</button>
+                            </div>
+                        ` : currentUser.orders.map(o => `
+                            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-400 uppercase">Order ID</span>
+                                        <h3 class="text-lg font-extrabold text-indigo-600">${o.id}</h3>
+                                        <p class="text-xs text-slate-500">Placed on ${o.date} • Paid via <strong>${o.paymentMethod}</strong></p>
+                                    </div>
+                                    <div class="text-right">
+                                        ${getStatusBadge(o.status)}
+                                        <p class="text-lg font-extrabold text-slate-900 mt-1">${formatINR(o.total)}</p>
+                                    </div>
+                                </div>
+
+                                <!-- Items List -->
+                                <div class="space-y-2">
+                                    ${o.items.map(i => `
+                                        <div class="flex justify-between text-sm">
+                                            <span class="text-slate-700 font-medium">${i.name} <span class="text-xs text-slate-400">(${i.color}) × ${i.qty}</span></span>
+                                            <span class="font-bold text-slate-900">${formatINR(i.price * i.qty)}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <!-- 4-Step Tracking Timeline -->
+                                ${o.status !== 'Cancelled' ? `
+                                    <div class="pt-2">
+                                        <div class="grid grid-cols-4 gap-2">
+                                            ${steps.map((st, idx) => {
+                                                const active = (idx + 1) <= o.step;
+                                                return `
+                                                    <div class="text-center">
+                                                        <div class="h-1.5 rounded-full mb-2 ${active ? 'bg-indigo-600' : 'bg-slate-200'}"></div>
+                                                        <span class="text-[11px] font-bold ${active ? 'text-indigo-600' : 'text-slate-400'}">${st}</span>
+                                                    </div>`;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                <!-- Order Actions -->
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                                    <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot mr-1 text-indigo-500"></i>${o.address}</p>
+                                    <div class="flex gap-2">
+                                        <button onclick="openInvoiceModal('${o.id}')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl">
+                                            <i class="fa-solid fa-file-invoice mr-1.5"></i>View Invoice
+                                        </button>
+                                        ${(o.status !== 'Delivered' && o.status !== 'Cancelled') ? `
+                                            <button onclick="cancelOrder('${o.id}')" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-xl">
+                                                Cancel Order
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            }
+
+            else if (currentDashTab === 'wishlist') {
+                const wishProducts = PRODUCTS.filter(p => currentUser.wishlist.includes(p.id));
+                area.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">My Wishlist</h2>
+                            <p class="text-sm text-slate-500">Saved items ready to move to your cart anytime.</p>
+                        </div>
+                        ${wishProducts.length === 0 ? `
+                            <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
+                                <div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto text-rose-400 text-2xl mb-3"><i class="fa-regular fa-heart"></i></div>
+                                <h3 class="font-bold text-slate-900">Your wishlist is empty</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-5">Tap the heart icon on any product to save it here.</p>
+                                <button onclick="navigateTo('shop')" class="px-6 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-xl">Browse Products</button>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                ${wishProducts.map(p => `
+                                    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+                                        <img src="${p.image}" onerror="this.onerror=null;this.src='${getFallbackSVG(p.category)}'" class="h-44 w-full object-cover bg-slate-100">
+                                        <div class="p-4 flex-1 flex flex-col">
+                                            <h4 class="font-bold text-slate-900 text-sm mb-1">${p.name}</h4>
+                                            <p class="text-lg font-extrabold text-indigo-600 mb-3">${formatINR(p.price)}</p>
+                                            <div class="mt-auto grid grid-cols-2 gap-2">
+                                                <button onclick="addToCart(${p.id}, 1); toggleWishlist(${p.id});" class="py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">Move to Cart</button>
+                                                <button onclick="toggleWishlist(${p.id})" class="py-2 bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 text-xs font-bold rounded-xl">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+                    </div>`;
+            }
+
+            else if (currentDashTab === 'addresses') {
+                area.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Saved Addresses</h2>
+                            <p class="text-sm text-slate-500">Manage your delivery addresses for faster checkout.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${currentUser.addresses.map(a => `
+                                <div class="bg-white p-5 rounded-3xl border ${a.isDefault ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200'} shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="font-bold text-slate-900 text-sm">${a.label}</span>
+                                            ${a.isDefault ? '<span class="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Default</span>' : ''}
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed">${a.text}</p>
+                                    </div>
+                                    <div class="flex gap-2 mt-4 pt-3 border-t border-slate-100">
+                                        ${!a.isDefault ? `<button onclick="setDefaultAddress('${a.id}')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg">Set as Default</button>` : ''}
+                                        <button onclick="deleteAddress('${a.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-lg">Delete</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <form onsubmit="addNewAddress(event)" class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900">Add New Address</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="newAddrLabel" required placeholder="Label (e.g. Home, Office)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                <input type="text" id="newAddrText" required placeholder="Full Street, City, Pincode" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">Save Address</button>
+                        </form>
+                    </div>`;
+            }
+
+            else if (currentDashTab === 'profile') {
+                area.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Profile & Security</h2>
+                            <p class="text-sm text-slate-500">Update your personal details or change your password.</p>
+                        </div>
+
+                        <form onsubmit="updateProfileDetails(event)" class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900">Personal Information</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                                    <input type="text" id="profName" required value="${currentUser.name}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                                    <input type="tel" id="profPhone" required maxlength="10" value="${currentUser.phone}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                                    <input type="email" id="profEmail" required value="${currentUser.email}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                </div>
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">Save Changes</button>
+                        </form>
+
+                        <form onsubmit="updatePassword(event)" class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900">Change Password</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Current Password</label>
+                                    <input type="password" id="profCurrPass" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">New Password</label>
+                                    <input type="password" id="profNewPass" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600">
+                                </div>
+                            </div>
+                            <button type="submit" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">Update Password</button>
+                        </form>
+                    </div>`;
+            }
+        }
+
+        function getStatusBadge(status) {
+            const map = {
+                'Order Placed': 'bg-indigo-50 text-indigo-700',
+                'Packed': 'bg-amber-50 text-amber-700',
+                'Shipped': 'bg-sky-50 text-sky-700',
+                'Delivered': 'bg-emerald-50 text-emerald-700',
+                'Cancelled': 'bg-red-50 text-red-600'
+            };
+            return `<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${map[status] || 'bg-slate-100 text-slate-700'}">${status}</span>`;
+        }
+
+        function cancelOrder(orderId) {
+            const order = currentUser.orders.find(o => o.id === orderId);
+            if (!order) return;
+            order.status = 'Cancelled';
+            persistCurrentUser();
+            syncAllUI();
+            showToast(`Order ${orderId} has been cancelled.`);
+        }
+
+        function openInvoiceModal(orderId) {
+            const o = currentUser.orders.find(x => x.id === orderId);
+            if (!o) return;
+            document.getElementById('invoicePrintableArea').innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">R J Dutta Electronics</h2>
+                            <p class="text-xs text-slate-500">City Centre, Durgapur, West Bengal - 713216</p>
+                            <p class="text-xs text-slate-500">GSTIN: 19AABCR1234F1Z5</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold uppercase text-indigo-600">Tax Invoice</span>
+                            <p class="text-sm font-extrabold text-slate-900">${o.id}</p>
+                            <p class="text-xs text-slate-500">${o.date}</p>
+                        </div>
+                    </div>
+                    <div class="text-xs space-y-1">
+                        <p class="font-bold text-slate-900">Billed To: ${currentUser.name}</p>
+                        <p class="text-slate-600">${o.address}</p>
+                        <p class="text-slate-600">Phone: +91 ${currentUser.phone} | Payment: ${o.paymentMethod}</p>
+                    </div>
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="border-y border-slate-200 text-slate-500">
+                                <th class="py-2 text-left">Item</th>
+                                <th class="py-2 text-center">Qty</th>
+                                <th class="py-2 text-right">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${o.items.map(i => `
+                                <tr>
+                                    <td class="py-2.5 font-semibold text-slate-800">${i.name} (${i.color})</td>
+                                    <td class="py-2.5 text-center">${i.qty}</td>
+                                    <td class="py-2.5 text-right font-bold">${formatINR(i.price * i.qty)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <div class="border-t border-slate-200 pt-3 space-y-1 text-xs">
+                        <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>${formatINR(o.subtotal)}</span></div>
+                        ${o.discount > 0 ? `<div class="flex justify-between text-emerald-600"><span>Promo Discount</span><span>-${formatINR(o.discount)}</span></div>` : ''}
+                        <div class="flex justify-between text-slate-600"><span>Shipping</span><span>${o.shipping === 0 ? 'FREE' : formatINR(o.shipping)}</span></div>
+                        <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-200"><span>Grand Total</span><span>${formatINR(o.total)}</span></div>
+                    </div>
+                </div>`;
+            openModal('invoiceModal');
+        }
+
+        function addNewAddress(e) {
+            e.preventDefault();
+            const label = document.getElementById('newAddrLabel').value.trim();
+            const text = document.getElementById('newAddrText').value.trim();
+            currentUser.addresses.push({ id: 'addr_' + Date.now(), label, text, isDefault: currentUser.addresses.length === 0 });
+            persistCurrentUser();
+            syncAllUI();
+            showToast("New address saved!");
+        }
+
+        function setDefaultAddress(id) {
+            currentUser.addresses.forEach(a => a.isDefault = (a.id === id));
+            persistCurrentUser();
+            syncAllUI();
+            showToast("Default address updated!");
+        }
+
+        function deleteAddress(id) {
+            currentUser.addresses = currentUser.addresses.filter(a => a.id !== id);
+            if (currentUser.addresses.length > 0 && !currentUser.addresses.some(a => a.isDefault)) {
+                currentUser.addresses[0].isDefault = true;
+            }
+            persistCurrentUser();
+            syncAllUI();
+            showToast("Address removed.");
+        }
+
+        function updateProfileDetails(e) {
+            e.preventDefault();
+            const oldEmail = currentUser.email;
+            const newName = document.getElementById('profName').value.trim();
+            const newPhone = document.getElementById('profPhone').value.trim();
+            const newEmail = document.getElementById('profEmail').value.trim().toLowerCase();
+
+            if (!/^[0-9]{10}$/.test(newPhone)) { showToast("Enter a valid 10-digit phone number."); return; }
+
+            const users = getAllUsers();
+            const idx = users.findIndex(u => u.email.toLowerCase() === oldEmail.toLowerCase());
+            currentUser.name = newName;
+            currentUser.phone = newPhone;
+            currentUser.email = newEmail;
+            if (idx !== -1) users[idx] = currentUser;
+            saveAllUsers(users);
+            localStorage.setItem(STORAGE_ACTIVE, newEmail);
+            syncAllUI();
+            showToast("Profile updated successfully!");
+        }
+
+        function updatePassword(e) {
+            e.preventDefault();
+            const curr = document.getElementById('profCurrPass').value;
+            const next = document.getElementById('profNewPass').value;
+            if (curr !== currentUser.password) { showToast("Current password is incorrect."); return; }
+            currentUser.password = next;
+            persistCurrentUser();
+            e.target.reset();
+            showToast("Password changed successfully!");
+        }
+
+        // ---------------------------------------------------------------------
+        // K. Modals, Footer Info & Toast Utilities
+        // ---------------------------------------------------------------------
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function openInfoModal(type) {
+            const content = {
+                help: { title: "Help Center & FAQs", body: "<p><strong>How do I track my order?</strong><br>Go to your Dashboard → My Orders to view real-time 4-step shipment tracking and download invoices.</p><p><strong>Is Cash on Delivery available?</strong><br>Yes! COD, UPI, and Credit/Debit Card payments are available across all serviceable Indian pincodes.</p>" },
+                returns: { title: "7-Day Return & Refund Policy", body: "<p>All electronics purchased from R J Dutta are eligible for a hassle-free 7-day replacement or full refund in case of transit damage or manufacturing defects.</p><p>Keep the original brand box and accessories intact for instant pickup.</p>" },
+                warranty: { title: "Official Brand Warranty", body: "<p>Every smartphone, headphone, smartwatch, and accessory sold at R J Dutta is 100% genuine and comes with a 1-Year Official Brand Warranty valid at authorized service centers nationwide.</p>" },
+                contact: { title: "Contact R J Dutta Support", body: "<p><strong>Store Address:</strong> City Centre, Durgapur, West Bengal - 713216</p><p><strong>Customer Care:</strong> +91 98765 43210 (Mon–Sat, 9 AM – 8 PM)</p><p><strong>Email:</strong> support@rjdutta.in</p>" },
+                terms: { title: "Terms & Conditions", body: "<p>By creating an account on R J Dutta Electronics, you agree to provide accurate delivery details and abide by our standard return, warranty, and privacy policies.</p>" }
+            };
+            const item = content[type] || content.help;
+            document.getElementById('infoModalTitle').textContent = item.title;
+            document.getElementById('infoModalBody').innerHTML = item.body;
+            openModal('infoModal');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = 'bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 transform translate-y-3 opacity-0 transition-all duration-300';
+            el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-3', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('translate-y-3', 'opacity-0');
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        // Escape key closes modals/drawer
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['quickViewModal', 'checkoutModal', 'orderConfirmedModal', 'invoiceModal', 'forgotModal', 'infoModal'].forEach(closeModal);
+                toggleCartDrawer(false);
+            }
+        });
+
+        // ---------------------------------------------------------------------
+        // L. App Initialization
+        // ---------------------------------------------------------------------
+        window.onload = function () {
+            const activeEmail = localStorage.getItem(STORAGE_ACTIVE);
+            if (activeEmail) {
+                const user = getAllUsers().find(u => u.email.toLowerCase() === activeEmail.toLowerCase());
+                if (user) {
+                    loginUser(user, null);
+                    return;
+                }
+            }
+            document.getElementById('authGate').classList.remove('hidden');
+            document.getElementById('appShell').classList.add('hidden');
+        };
+    </script>
+</body>
+</html>
